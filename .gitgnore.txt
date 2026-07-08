@@ -1,0 +1,15 @@
+Plaintext
+# Ignorar pastas de configuração de editores de código (como o VS Code)
+.vscode/
+.idea/
+
+# Ignorar arquivos temporários do sistema operacional
+Thumbs.db
+.DS_Store
+
+# Ignorar relatórios de erro ou logs locais
+*.log
+npm-debug.log*
+
+# (Opcional) Se você futuramente criar um arquivo separado para senhas do banco:
+config_secreta.php

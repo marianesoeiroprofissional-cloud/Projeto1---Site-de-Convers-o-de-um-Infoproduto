@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVision | Painel Master</title>
+    <link rel="stylesheet" href="style_painel.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="master-body">
+
+    <main class="panel-container">
+        
+        <header class="panel-header">
+            <span class="badge-master">ACESSO MASTER</span>
+            <h1>Olá, Administrador</h1>
+            <p>Seja bem-vindo ao centro de controle da <strong>TechVision</strong>. O que deseja fazer hoje?</p>
+        </header>
+
+        <div class="actions-grid">
+            
+            <a href="gerencia_usuarios.php" class="action-card">
+                <div class="action-icon">📊</div>
+                <h2>Gerenciar Lista de Usuários</h2>
+                <p>Visualize, edite ou remova os contatos capturados no banco de dados.</p>
+                <span class="action-btn-text">ACESSAR LISTA →</span>
+                <div class="glow-effect"></div>
+            </a>
+
+           <a href="gerenciar-admins.php" class="action-card special-gold">
+                    <div class="action-icon">👑</div>
+                    <h2>Gerenciar Administradores</h2>
+                    <p>Controle permissões, altere níveis de acesso ou desative contas da equipe.</p>
+                    <span class="action-btn-text">GERENCIAR AGORA →</span>
+                    <div class="glow-effect"></div>
+                </a>
+
+            
+        </div>
+            
+
+
+        <footer class="panel-footer">
+            <a href="logout.php" class="btn-logout">Sair do Painel Seguramente</a>
+        </footer>
+
+    </main>
+
+</body>
+</html>

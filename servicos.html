@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVision | Nossos Serviços</title>
+    <link rel="stylesheet" href="style_servicos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="tech-body">
+       <nav>
+        <div class="container nav-flex">
+            <div class="logo">TECH<span>VISION</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
+            
+                  <li><a href="#contato">Acessar formulário</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="secao-servicos">
+        <div class="container-servicos">
+            
+            <div class="servicos-header">
+                <span class="badge-tech">O QUE FAZEMOS</span>
+                <h2>🛠️ Nossos Serviços: <span class="destaque-gold">Tecnologia que Organiza e Transforma</span></h2>
+                <p class="intro-texto">
+                    A <strong>TechVision</strong> não cria apenas sites: nós desenvolvemos estruturas digitais completas, pensadas para resolver problemas, organizar informações e gerar resultados. Como você viu na nossa história, transformamos desorganização em controle total. Conheça tudo o que podemos fazer pelo seu negócio:
+                </p>
+            </div>
+
+            <div class="grid-servicos">
+                
+                <div class="card-servico">
+                    <div class="icone-servico">🌐</div>
+                    <h3>Desenvolvimento Web Completo</h3>
+                    <p>Criação de sites, páginas e sistemas personalizados, com estrutura em <strong>HTML5 e CSS3</strong>, design moderno, responsivo (funciona em celular, tablet e computador) e otimizado para velocidade e experiência do usuário. Do layout à funcionalidade, tudo feito sob medida.</p>
+                    <div class="linha-decorativa"></div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="icone-servico">💾</div>
+                    <h3>Sistemas e Banco de Dados</h3>
+                    <p>Desenvolvimento de lógica de funcionamento com <strong>PHP</strong> e gestão de dados com <strong>MySQL</strong>:</p>
+                    <ul>
+                        <li>Formulários inteligentes que armazenam informações com segurança.</li>
+                        <li>Organização de cadastros, contatos e clientes em bancos estruturados.</li>
+                        <li>Sem perda de dados, sem bagunça: tudo salvo e catalogado.</li>
+                    </ul>
+                    <div class="linha-decorativa"></div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="icone-servico">🔑</div>
+                    <h3>Painel Administrativo e Gestão de Acesso</h3>
+                    <p>Essa é a nossa especialidade: criar áreas restritas para você gerenciar tudo com total segurança:</p>
+                    <ul>
+                        <li><strong>Login de Administradores:</strong> Acesso exclusivo e protegido por senha.</li>
+                        <li><strong>Níveis de Permissão:</strong> Defina quem pode acessar, editar ou excluir informações.</li>
+                        <li><strong>Gestão de Contatos:</strong> Lista completa de cadastros prontos para consulta.</li>
+                    </ul>
+                    <div class="linha-decorativa"></div>
+                </div>
+
+                <div class="card-servico">
+                    <div class="icone-servico">📈</div>
+                    <h3>Otimização para Conversão</h3>
+                    <p>Não basta ter um sistema bonito: ele precisa funcionar. Trabalhamos toda a estrutura, texto e fluxo para guiar o usuário até a ação desejada — seja enviar uma mensagem, se cadastrar ou solicitar um atendimento. Transformamos visitas em <strong>oportunidades reais</strong>.</p>
+                    <div class="linha-decorativa"></div>
+                </div>
+
+            </div>
+
+            <div class="servicos-footer">
+                <div class="insight-box">
+                    <span class="lampada-icon">💡</span>
+                    <p>Todos esses serviços fazem parte do que aplicamos na prática, como você viu no exemplo do Sr. Carlos. Toda a tecnologia e estrutura mostrada aqui é desenvolvida do zero, pensada para ser simples de usar e poderosa nos resultados.</p>
+                </div>
+                
+                <div class="cta-acao">
+                    <a href="#contato" class="btn-servicos">QUERO TRANSFORMAR MEU NEGÓCIO</a>
+                </div>
+   
+        </section>
+<section id="contato"
+ style="background-color: #1a1a1a; padding: 60px 0; width: 100%; display: flex; justify-content: center; align-items: center; box-sizing: border-box;">
+    <style>
+        .container-captura-interna h2 {
+     font-weight: 700;
+    color: #ffffff;
+    font-size: 2.2rem !important;/* Responsivo */
+    font-weight: 600;
+    margin-bottom: 35px;
+}
+.container-captura-interna form {
+    position: relative;
+    left:-50px;
+    width: 120%;
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+}
+    </style>
+
+ <section id="contato" class="contact-section">
+    <div class="container-captura-interna">
+        <h2 class="titulo-conversao">Garanta já suas conversões:</h2>
+
+        <form action="#" method="POST" id="form-contato">
+            <input type="text" name="nome" placeholder="Nome Completo" required>
+            <input type="email" name="email" placeholder="E-mail" required>
+            <input type="tel" name="numero" placeholder="Telefone para contato" required>
+            <input type="text" name="assunto" placeholder="Qual tipo de página você precisa? Ex: Landing-page, Site de conversões, etc..." required>
+            <textarea name="mensagem" placeholder="Como você gostaria de ter sua página? Me conte os detalhes. Ex: Visual apelativo e dinâmico com formulário de usuário completo..." rows="6"></textarea>
+            
+            <div id="caixaStatus" class="status-mensagem" style="display: none; padding: 10px; margin: 10px 0; border-radius: 4px; font-weight: bold; text-align: center;"></div>
+
+            <button type="submit">Enviar Informações</button>
+        </form>
+    </div>
+</section>
+
+<script>
+document.getElementById('form-contato').addEventListener('submit', function(event) {
+    event.preventDefault(); 
+
+    const caixaStatus = document.getElementById('caixaStatus');
+    caixaStatus.style.display = 'none';
+    caixaStatus.textContent = '';
+
+    const dadosForm = new FormData(this);
+
+    // Resgata os dados para o redirecionamento do WhatsApp
+    const nomeCliente = dadosForm.get('nome') || '';
+    const assuntoCliente = dadosForm.get('assunto') || '';
+
+    fetch('salvar_contato.php', {
+        method: 'POST',
+        body: dadosForm
+    })
+    .then(resposta => resposta.text()) 
+    .then(texto => {
+        const respostaLimpa = texto.trim();
+
+        if (respostaLimpa === "SUCESSO_TOTAL") {
+            // Substitua pelo seu número real com o código do país e DDD (Ex: 5511999999999)
+            const numeroWhatsapp = "55XXXXXXXXXXX"; 
+            
+            const textoMensagem = `Olá! Acabei de enviar meus dados no site da TechVision.\n\nMeu nome é ${nomeCliente}\ne tenho interesse em fazer um(a) ${assuntoCliente}. Quero ter acesso ao orçamento, por favor.`;
+            const mensagemFormatada = encodeURIComponent(textoMensagem);
+            
+            const urlWhatsapp = `https://api.whatsapp.com/send?phone=${numeroWhatsapp}&text=${mensagemFormatada}`;
+
+            // Redireciona para o WhatsApp após salvar no banco com sucesso
+            window.location.href = urlWhatsapp;
+
+        } else {
+            // Exibe o erro retornado pelo servidor PHP
+            caixaStatus.textContent = "⚠️ " + respostaLimpa;
+            caixaStatus.style.backgroundColor = "rgba(239, 68, 68, 0.1)";
+            caixaStatus.style.color = "#ef4444";
+            caixaStatus.style.padding = "15px";
+            caixaStatus.style.borderRadius = "5px";
+            caixaStatus.style.marginTop = "15px";
+            caixaStatus.style.display = 'block';
+        }
+    })
+    .catch(erro => {
+        console.error("Erro no Fetch:", erro);
+        caixaStatus.textContent = "⚠️ Falha ao conectar ao servidor. Verifique se o arquivo salvar_contato.php existe no local correto.";
+        caixaStatus.style.backgroundColor = "rgba(239, 68, 68, 0.1)";
+        caixaStatus.style.color = "#ef4444";
+        caixaStatus.style.padding = "15px";
+        caixaStatus.style.borderRadius = "5px";
+        caixaStatus.style.marginTop = "15px";
+        caixaStatus.style.display = 'block';
+    });
+});
+</script>
+
+</body>
+</html>

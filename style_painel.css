@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo da tela inteira (Tema Black total para o Master) */
+.master-body {
+    background: radial-gradient(circle at top, #111111 0%, #000000 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+/* Container do Painel */
+.panel-container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Badge de Nível de Acesso */
+.badge-master {
+    background: rgba(255, 180, 0, 0.1);
+    color: #ffb400;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 900; /* Negrito bem forte */
+    letter-spacing: 2px;
+    border: 1px solid rgba(255, 180, 0, 0.2);
+}
+
+/* Cabeçalho */
+.panel-header h1 {
+    font-size: 2.8rem;
+    font-weight: 900; /* Título bem pesado */
+    margin: 20px 0 10px 0;
+    letter-spacing: -1px;
+}
+
+.panel-header p {
+    color: #888;
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    line-height: 1.6;
+}
+
+.panel-header strong {
+    color: #ffb400;
+}
+
+/* Grid de Ações - Lado a Lado no PC, Empilhado no Celular */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Card/Botão Interativo */
+.action-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #fff;
+    text-align: left; /* Alinhamento do texto interno para leitura elegante */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease;
+}
+
+/* Efeito Hover nos Cards */
+.action-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Destaque especial para o Card de Cadastro (Dourado sutil) */
+.action-card.special-gold {
+    border-color: rgba(255, 180, 0, 0.1);
+}
+
+.action-card.special-gold:hover {
+    border-color: #ffb400;
+}
+
+/* Ícones dos Cards */
+.action-icon {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+/* Títulos internos */
+.action-card h2 {
+    font-size: 1.4rem;
+    font-weight: 900; /* Negrito extra forte pedido */
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+/* Destaque dourado no título de cadastro */
+.special-gold h2 {
+    color: #ffb400;
+}
+
+.action-card p {
+    color: #aaa;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Empurra o texto do link para o rodapé do card uniformemente */
+}
+
+/* Texto do "Botão" falso interno */
+.action-btn-text {
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+/* Acende o botão interno ao passar o mouse */
+.action-card:hover .action-btn-text {
+    color: #fff;
+}
+
+.special-gold:hover .action-btn-text {
+    color: #ffb400;
+}
+
+/* Linha de brilho reflexiva interna */
+.glow-effect {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.special-gold .glow-effect {
+    background: linear-gradient(90deg, transparent, rgba(255, 180, 0, 0.4), transparent);
+}
+
+/* Rodapé e Logout */
+.panel-footer {
+    margin-top: 20px;
+}
+
+.btn-logout {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.btn-logout:hover {
+    color: #ff4444; /* Vermelho sutil apenas para a ação de sair */
+}
+
+/* Animação suave de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (Ajustes Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .panel-header h1 {
+        font-size: 2.1rem; /* Diminui o título no mobile */
+    }
+    
+    .actions-grid {
+        grid-template-columns: 1fr; /* Força uma coluna no celular */
+        gap: 20px;
+    }
+
+    .action-card {
+        padding: 30px 25px; /* Reduz padding para encaixar melhor em telas estreitas */
+    }
+/* CONTAINER: Força 3 colunas perfeitas e paralelas no Desktop */
+/* FORÇA O CONTÊINER PRINCIPAL A SE ALARGAR PARA CABER OS 3 CARDS */
+main.panel-container, .panel-container {
+    width: 100% !important;
+    max-width: 1240px !important; /* Abre espaço suficiente para os 3 cards ficarem lado a lado */
+    margin: 0 auto !important;    /* Mantém o painel centralizado na tela */
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* GARANTE QUE O GRID VAI TRABALHAR EM 3 COLUNAS SEM DESCER NINGUÉM */
+.actions-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important; /* Força 3 colunas puras */
+    gap: 20px !important;
+    width: 100% !important;
+}
+
+/* AJUSTE DOS CARDS PARA CABEREM NOVO TAMANHO */
+.actions-grid .action-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important; /* Remove qualquer trava antiga que impedia de encolher */
+    box-sizing: border-box !important;
+}
+/* ==========================================================================
+   RESPONSIVIDADE: Só vai quebrar de linha em tablets e celulares
+   ========================================================================== */
+@media (max-width: 992px) {
+    .actions-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* Fica em 2 colunas em telas médias */
+    }
+}
+
+@media (max-width: 650px) {
+    .actions-grid {
+        grid-template-columns: 1fr !important; /* Fica em 1 coluna vertical no celular */
+    }
+}
+}

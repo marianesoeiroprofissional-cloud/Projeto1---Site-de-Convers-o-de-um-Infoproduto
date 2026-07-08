@@ -1,0 +1,434 @@
+:root {
+    --primary: #ffb400;
+    --dark: #0a0a0a;
+    --grey: #1c1c1c;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+}
+
+body { 
+    background-color: var(--dark); 
+    color: var(--white); 
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* Evita barras de rolagem horizontais indesejadas */
+}
+
+.container {
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+}
+
+/* Navbar */
+nav {
+    padding: 20px 0; /* Reduzido de 40px para um visual melhor em mobile */
+    border-bottom: 1px solid #333; 
+    position: sticky; 
+    top: 0; 
+    background: rgba(10,10,10,0.95); 
+    z-index: 100;
+}
+
+.nav-flex {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo { 
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.logo span { 
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    list-style: none; 
+    gap: 20px; /* Reduzido de 30px para caber melhor em telas médias */
+}
+
+nav ul a { 
+    color: var(--white);
+    text-decoration: none; 
+    font-weight: 400; 
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+nav ul a:hover {
+    color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 80vh; /* Alterado de height para min-height para não quebrar com muito texto */
+    display: flex; 
+    align-items: center; 
+    text-align: center; 
+    background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+    padding: 40px 0;
+}
+
+.hero h1 { 
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Tamanho fluido: diminui em telas pequenas */
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    padding: 0 10px;
+}
+
+.btn-main {
+    background: var(--primary); 
+    color: black; 
+    padding: 15px 35px; 
+    border-radius: 20px; 
+    text-decoration: none; 
+    font-weight: 700;
+    display: inline-block; 
+    margin-top: 30px;
+    box-shadow: 0 0 20px rgba(255, 180, 0, 0.4);
+    transition: 0.3s;
+    max-width: 100%; /* Garante que não passe da tela */
+}
+
+.btn-main:hover {
+    box-shadow: 0 0 40px rgba(255, 180, 0, 0.7);
+    transform: scale(1.05);
+}
+
+/* Capítulos (Lado a lado / Empilhado no Mobile) */
+.capitulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px auto;
+    padding: 0 20px;
+    max-width: 1200px;
+    flex-wrap: wrap; 
+    min-height: 300px;
+}
+
+.capitulo-reverso {
+    flex-direction: row-reverse;
+}
+
+.coluna-imagem {
+    flex: 1;
+    min-width: 280px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.coluna-imagem img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px; 
+    border: 1px solid #ffb400;
+}
+
+.coluna-texto {
+    flex: 1;
+    min-width: 280px;
+    padding: 20px;
+    /* ✨ Correção: Centraliza os botões internos de forma limpa sem quebrar o layout */
+    display: flex;
+    flex-direction: column;
+}
+
+.coluna-texto h2 {
+    color: #ffb400;
+    margin-bottom: 15px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.coluna-texto p {
+    color: white;
+    line-height: 1.6;
+}
+
+/* Ajuste do botão específico do Capítulo 2 */
+.coluna-texto .btn-main {
+    margin: 20px auto 0 auto; /* Centraliza o botão horizontalmente de forma segura */
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+}
+
+/* Benefícios Centrais */
+.container-central {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.beneficios-centrais {
+    padding: 60px 0;
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+.beneficios-centrais h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.lista-beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.item-beneficio {
+    color: white;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    text-align: left; 
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffb400;
+}
+
+/* Ajuste do botão dos Benefícios Centrais */
+.beneficios-centrais .btn-main {
+    margin: 40px auto 0 auto; /* Removido o margin fixo de 500px que quebrava a tela */
+    width: 100%;
+    max-width: 280px;
+}
+
+/* Seção Transformação */
+.secao-transformacao {
+    padding: 60px 0;
+    background: radial-gradient(circle at top, #1a1a1a 0%, #000 100%);
+    text-align: center;
+}
+
+.titulo-luxo {
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.grid-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 30px auto 0 auto;
+    padding: 0 20px;
+}
+
+.card-premium {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 180, 0, 0.1);
+    padding: 30px 20px;
+    border-radius: 20px;
+    flex: 1;
+    min-width: 280px;
+    position: relative;
+    transition: transform 0.3s ease, border 0.3s ease;
+    overflow: hidden;
+}
+
+.card-premium:hover {
+    transform: translateY(-5px);
+    border-color: #ffb400;
+}
+
+.icone-destaque {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.card-premium h3 {
+    color: #ffb400;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.card-premium p {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.detalhe-gold {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffb400, transparent);
+}
+
+.espaco-cta {
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.btn-glow {
+    background: #ffb400;
+    color: #000;
+    padding: 18px 40px;
+    border-radius: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(255, 180, 0, 0.4);
+    transition: 0.3s;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.btn-glow:hover {
+    box-shadow: 0 0 40px rgba(255, 180, 0, 0.7);
+    transform: scale(1.05);
+}
+
+/* Formulário */
+.contact-section { 
+    padding: 60px 0; 
+    background: var(--grey);
+}
+
+.contact-section h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    padding: 0 20px;
+}
+
+#form-contato { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    max-width: 600px; 
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+input, textarea { 
+    background: #000; 
+    border: 1px solid #444; 
+    padding: 15px;
+    color: white; 
+    border-radius: 5px; 
+    font-size: 1rem;
+    width: 100%;
+}
+
+input:focus, textarea:focus { 
+    border-color: var(--primary);
+    outline: none;
+}
+
+textarea { 
+    height: 150px; 
+    resize: vertical;
+}
+
+#btn-enviar {
+    background: var(--primary); 
+    border: none; 
+    padding: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+#btn-enviar:hover { 
+    opacity: 0.9;
+}
+
+#status-msg { 
+    text-align: center; 
+    margin-top: 20px; 
+}
+
+.vision {
+    color: #ffb400 !important;
+}
+
+/* ==========================================
+   MEDIA QUERIES (Responsividade Específica)
+   ========================================== */
+
+/* Telas de Celular (Smartphones) */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 0;
+    }
+    
+    .nav-flex {
+        flex-direction: column; /* Empilha Logo e Menu se o espaço acabar */
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav ul a {
+        font-size: 0.9rem;
+    }
+
+    .capitulo {
+        margin: 20px auto;
+    }
+    
+    /* Inverte a ordem visual no mobile para que o texto sempre venha antes/depois da imagem de forma lógica */
+    .capitulo-reverso {
+        flex-direction: column; 
+    }
+    
+    .coluna-imagem {
+        margin: 10px 0;
+        padding: 10px;
+    }
+
+    .coluna-texto {
+        padding: 10px;
+        text-align: center; /* Centraliza textos para melhor leitura no mobile */
+    }
+    
+    .item-beneficio {
+        font-size: 0.95rem;
+    }
+    
+    .btn-glow {
+        padding: 15px 30px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Telas Muito Pequenas (Menos de 480px) */
+@media (max-width: 480px) {
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .card-premium {
+        padding: 20px 15px;
+    }
+}

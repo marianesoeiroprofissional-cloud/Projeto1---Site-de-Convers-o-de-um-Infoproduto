@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVision | Novo Admin</title>
+    <link rel="stylesheet" href="style_cadastrar_admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="cadastro-admin-body">
+
+    <div class="form-wrapper">
+        <div class="glass-form-card">
+            
+            <header class="form-header">
+                <div class="badge-status">MASTER CONTROL</div>
+                <h1>Cadastrar Administrador</h1>
+                <p>Preencha os dados abaixo para injetar o novo usuário no sistema.</p>
+            </header>
+
+
+           <form action="inserir-banco.php" method="POST" class="master-form-layout">
+    
+    <div class="form-group-box">
+        <h2>📋 Dados Pessoais</h2>
+        
+        <div class="input-block">
+            <label for="nome_completo">Nome Completo</label>
+            <input type="text" id="nome_completo" name="nome_completo" placeholder="Ex: Carlos Andrade" required>
+        </div>
+
+        <div class="grid-sub-inputs">
+            <div class="input-block">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+            </div>
+            <div class="input-block">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+            </div>
+        </div>
+
+        <div class="input-block">
+            <label>Status da Conta</label>
+            <div class="status-toggle-container">
+                <label class="radio-label">
+                    <input type="radio" name="status_conta" value="ativo" checked>
+                    <span class="custom-radio status-ativo">🟢 Ativo</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="status_conta" value="inativo">
+                    <span class="custom-radio status-inativo">🔴 Inativo</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group-box">
+        <h2>🔑 Credenciais de Sistema</h2>
+        
+        <div class="input-block">
+            <label for="usuario_email">Nome de Usuário ou E-mail</label>
+            <input type="text" id="usuario_email" name="usuario_email" placeholder="carlos.tech ou email@tech.com" required>
+        </div>
+
+        <div class="input-block">
+            <label for="senha">Senha de Acesso</label>
+            
+            <input type="password" id="inputSenha" name="senha" placeholder="••••••••" required style="width: 100%; padding-right: 45px; box-sizing: border-box;">
+                            <button type="button" onclick="toggleSenha()" 
+                                    style="position: relative; right: -43%; top: 50%; transform: translateY(-140%); background: none; border: none; color: #666666; cursor: pointer; padding: 0; font-size: 1.1rem; outline: none; z-index: 10;">
+                                <span id="iconeOlho">👁️</span>
+                            </button>
+                        </input>
+        </div>
+
+        <div class="input-block">
+            <label for="email_contato">E-mail Alternativo de Contato</label>
+            <input type="email" id="email_contato" name="email_contato" placeholder="contato@empresa.com" required></div>
+
+</div>
+<div class="input-block" style="grid-column: span 2 !important; width: 100% !important; display: flex !important; flex-direction: column !important; gap: 8px !important; margin: 15px 0 !important;">
+    
+    <label style="text-align: center !important; width: 100% !important; display: block !important; font-size: 0.85rem; font-weight: 700; color: #aaa; margin-bottom: 8px;">
+        Nível de Acesso no Sistema
+    </label>
+    
+    <div class="nivel-toggle-container" style="display: flex !important; flex-direction: row !important; justify-content: space-between !important; gap: 16px !important; width: 100% !important; box-sizing: border-box !important;">
+        
+        <label class="radio-label" style="flex: 1 !important; width: 50% !important; cursor: pointer !important; display: block !important;">
+            <input type="radio" name="nivel_acesso" value="operador" checked style="display: none !important;">
+            <span class="custom-radio nivel-operador" style="display: block !important; text-align: center !important; padding: 14px !important; background: #09090b !important; border: 1px solid #1f1f23 !important; border-radius: 10px !important; font-size: 0.9rem !important; font-weight: 700 !important; color: #fff !important; transition: all 0.3s ease !important; width: 100% !important; box-sizing: border-box !important;">
+                🛠️ Operador (Limitado)
+            </span>
+        </label>
+        
+        <label class="radio-label" style="flex: 1 !important; width: 50% !important; cursor: pointer !important; display: block !important;">
+            <input type="radio" name="nivel_acesso" value="master" style="display: none !important;">
+            <span class="custom-radio nivel-master" style="display: block !important; text-align: center !important; padding: 14px !important; background: #09090b !important; border: 1px solid #1f1f23 !important; border-radius: 10px !important; font-size: 0.9rem !important; font-weight: 700 !important; color: #ffb400 !important; border-color: #ffb400 !important; box-shadow: 0 0 15px rgba(255, 180, 0, 0.15) !important; transition: all 0.3s ease !important; width: 100% !important; box-sizing: border-box !important;">
+                👑 Master (Total)
+            </span>
+        </label>
+
+    </div>
+</div>
+
+    <div class="form-footer-action-row">
+        <button type="submit" class="btn-submit-gold">CADASTRAR ADMINISTRADOR</button>
+        <a href="gerenciar-admins.php" class="btn-cancel-link">Cancelar e Voltar</a>
+    </div>
+
+</form>
+
+        
+  
+
+</body>
+</html>
+
+<script>
+// Abre e fecha o menu de opções
+function toggleDropdown() {
+    const container = document.querySelector('.custom-dropdown-container');
+    container.classList.toggle('active');
+}
+
+// Executa a troca visual e injeta o valor correto no formulário
+function selectOption(valor, textoVisivel) {
+    document.getElementById('selected-text').innerText = textoVisivel;
+    document.getElementById('nivel_acesso').value = valor;
+    
+    // Fecha o menu após selecionar
+    document.querySelector('.custom-dropdown-container').classList.remove('active');
+}
+
+// Fecha o dropdown se o usuário clicar fora dele
+window.addEventListener('click', function(e) {
+    const container = document.querySelector('.custom-dropdown-container');
+    if (!container.contains(e.target)) {
+        container.classList.remove('active');
+    }
+});
+function toggleSenha() {
+        const inputSenha = document.getElementById('inputSenha');
+        const iconeOlho = document.getElementById('iconeOlho');
+        
+        if (inputSenha.type === 'password') {
+            inputSenha.type = 'text';
+            iconeOlho.textContent = '🔒'; 
+        } else {
+            inputSenha.type = 'password';
+            iconeOlho.textContent = '👁️'; 
+        }
+    
+    }
+</script>

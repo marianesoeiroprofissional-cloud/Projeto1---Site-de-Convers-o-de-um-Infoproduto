@@ -1,0 +1,384 @@
+Para tornar a sua página de serviços e o formulário de captura totalmente responsivos (e corrigir alguns pequenos bugs que fariam o layout quebrar no celular), apliquei os ajustes necessários diretamente na estrutura do seu CSS.
+
+O maior problema do código atual era o valor mínimo fixo do grid (minmax(500px, 1fr)). Como a maioria dos celulares tem telas entre 320px e 420px, um valor mínimo de 500px força a tela a criar uma barra de rolagem horizontal gigante. Outro ponto corrigido foi o espaçamento fixo (margin: 40px;) no botão principal.
+
+Aqui está o código CSS unificado, limpo e adaptado para qualquer dispositivo (Celular, Tablet, Desktop):
+
+CSS
+/* ==========================================================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+:root {
+    --primary: #ffb400;
+    --dark: #0a0a0a;
+    --grey: #1c1c1c;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden; /* Garante que nada crie rolagem para os lados */
+}
+
+.tech-body {
+    background-color: #0a0a0a;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Container Geral da Nav */
+.container {
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+}
+/* Formulário */
+.contact-section { 
+    padding: 60px 0; 
+    background: var(--grey);
+}
+
+.contact-section h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   NAVBAR RESPONSIVA
+   ========================================================================== */
+nav {
+    padding: 20px 0;
+    border-bottom: 1px solid #333; 
+    position: sticky; 
+    top: 0; 
+    background: rgba(10,10,10,0.95); 
+    z-index: 100;
+}
+
+.nav-flex {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo { 
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.logo span { 
+    color:  rgb(241, 196, 15);
+}
+
+nav ul {
+    display: flex;
+    list-style: none; 
+    gap: 25px; 
+}
+
+nav ul a { 
+    color: var(--white);
+    text-decoration: none; 
+    font-weight: 400; 
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   SEÇÃO DE SERVIÇOS
+   ========================================================================== */
+.secao-servicos {
+    padding: 80px 20px;
+    background: radial-gradient(circle at top, #141414 0%, #050505 100%);
+}
+
+.container-servicos {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.servicos-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+}
+
+.badge-tech {
+    background: rgba(255, 180, 0, 0.1);
+    color: #ffb400;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 900; 
+    letter-spacing: 2px;
+    border: 1px solid rgba(255, 180, 0, 0.3);
+    text-transform: uppercase;
+}
+
+.servicos-header h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem); /* Diminui dinamicamente em telas menores */
+    font-weight: 900; 
+    margin: 25px 0 20px 0;
+    line-height: 1.3;
+}
+
+.destaque-gold {
+    color: #ffb400;
+}
+
+.intro-texto {
+    color: #aaa;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7;
+}
+
+.intro-texto strong {
+    color: #fff;
+    font-weight: 800;
+}
+
+/* ✨ CORREÇÃO CRÍTICA: Grid ajustado para não quebrar em telas menores que 500px */
+.grid-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Card Estilo Glassmorphism */
+.card-servico {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 180, 0, 0.3);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.icone-servico {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.card-servico h3 {
+    color: #ffb400;
+    font-size: 1.5rem;
+    font-weight: 900; 
+    margin-bottom: 15px;
+}
+
+.card-servico p {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.card-servico strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+.card-servico ul {
+    margin-top: 15px;
+    list-style: none;
+}
+
+.card-servico ul li {
+    color: #ccc;
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.card-servico ul li::before {
+    content: "•";
+    color: #ffb400;
+    font-weight: bold;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.linha-decorativa {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255, 180, 0, 0.4), transparent);
+}
+
+/* ==========================================================================
+   FOOTER DOS SERVIÇOS & INSIGHT BOX
+   ========================================================================== */
+.servicos-footer {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.insight-box {
+    background: rgba(255, 180, 0, 0.03);
+    border: 1px dashed rgba(255, 180, 0, 0.3);
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+    margin-bottom: 45px;
+}
+
+.lampada-icon {
+    font-size: 2rem;
+}
+
+.insight-box p {
+    color: #bbb;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ✨ CORREÇÃO: Removido margin fixo lateral que desalinhava o layout */
+.btn-servicos {
+    display: inline-block;
+    background: #ffb400;
+    color: #000;
+    padding: 18px 45px;
+    border-radius: 8px;
+    font-weight: 900; 
+    font-size: 1.1rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(255, 180, 0, 0.2);
+    transition: 0.3s ease;
+    margin: 20px auto; 
+    max-width: 100%;
+}
+
+.btn-servicos:hover {
+    background: #e6a200;
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(255, 180, 0, 0.4);
+}
+
+/* ==========================================================================
+   SEÇÃO DE CAPTURA / FORMULÁRIO INTERNO
+   ========================================================================== */
+.container-captura-interna {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+.container-captura-interna input,
+.container-captura-interna textarea {
+    width: 100%;
+    padding: 15px;
+    background-color: #000000;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.container-captura-interna input:focus,
+.container-captura-interna textarea:focus {
+    border-color: #ffb400;
+}
+
+.container-captura-interna button {
+    width: 100%;
+    height: 52px;
+    background-color: #ffb400;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.container-captura-interna button:hover {
+    background-color: #e6a200;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Adaptações Finas)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 0;
+    }
+
+    .nav-flex {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 20px;
+    }
+
+    .secao-servicos {
+        padding: 50px 15px;
+    }
+
+    .card-servico {
+        padding: 25px; 
+    }
+
+    .insight-box {
+        flex-direction: column; 
+        text-align: center;
+        padding: 20px;
+    }
+
+    .btn-servicos {
+        width: 100%; 
+        text-align: center;
+        padding: 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav ul a {
+        font-size: 0.9rem;
+    }
+}

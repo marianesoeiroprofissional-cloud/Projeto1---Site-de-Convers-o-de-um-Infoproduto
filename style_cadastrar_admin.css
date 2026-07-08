@@ -1,0 +1,443 @@
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.cadastro-body {
+    background: radial-gradient(circle at center, #111111 0%, #000000 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+.cadastro-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Card Estilo Glassmorphism */
+.cadastro-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 180, 0, 0.1); /* Borda dourada bem sutil */
+    padding: 50px 40px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Cabeçalho interno */
+.cadastro-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.icon-header {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.cadastro-header h1 {
+    font-size: 2rem;
+    font-weight: 900; /* Negrito ultra forte nos títulos */
+    color: #ffb400;   /* Destaque em ouro */
+    letter-spacing: -0.5px;
+}
+
+.cadastro-header p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Grupos de Input */
+.cadastro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: 100%;
+}
+
+.input-group label {
+    color: #ccc;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #0d0d0d;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Efeito de foco nos inputs */
+.input-group input:focus {
+    border-color: #ffb400;
+    box-shadow: 0 0 12px rgba(255, 180, 0, 0.15);
+}
+
+/* Caixa Informativa de Permissão Travada */
+.permissao-box {
+    background: rgba(255, 180, 0, 0.02);
+    border: 1px solid rgba(255, 180, 0, 0.15);
+    border-left: 4px solid #ffb400; /* Traço dourado forte na esquerda */
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    margin: 10px 0;
+}
+
+.permissao-badge {
+    color: #ffb400;
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.permissao-box p {
+    color: #aaa;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.permissao-box strong {
+    color: #fff;
+}
+
+/* Botões de Ação */
+.botoes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-cadastrar {
+    width: 100%;
+    padding: 16px;
+    background: #ffb400;
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 900; /* Botão principal bem pesado */
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cadastrar:hover {
+    background: #e6a200;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 180, 0, 0.25);
+}
+
+.btn-voltar {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.btn-voltar:hover {
+    color: #ffb400;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (Ajustes para dispositivos móveis)
+   ========================================================================== */
+@media (max-width: 480px) {
+    .cadastro-body {
+        padding: 20px 10px;
+    }
+
+    .cadastro-card {
+        padding: 35px 20px; /* Reduz espaçamento interno para o texto respirar melhor */
+        border-radius: 16px;
+    }
+
+    .cadastro-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .input-group input {
+        padding: 12px 14px; /* Diminui levemente o tamanho do input para telas pequenas */
+    }
+}/* Reset de Estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.cadastro-admin-body {
+    background: radial-gradient(circle at center, #141419 0%, #08080a 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 950px; /* Mais largo para suportar as duas colunas no desktop */
+}
+
+/* Card Glassmorphism Alinhado com o Resto do Sistema */
+.glass-form-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 180, 0, 0.08);
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Cabeçalho do Card */
+.form-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.badge-status {
+    display: inline-block;
+    background: rgba(255, 180, 0, 0.1);
+    color: #ffb400;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border: 1px solid rgba(255, 180, 0, 0.2);
+    margin-bottom: 15px;
+}
+
+.form-header h1 {
+    font-size: 2.2rem;
+    font-weight: 900; /* Força máxima no título */
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.form-header p {
+    color: #777;
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+/* Estrutura do Grid de 2 Colunas */
+.grid-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-section h2 {
+    font-size: 1.1rem;
+    color: #ffb400;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 180, 0, 0.15);
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+}
+
+/* Blocos de Entrada de Dados */
+.input-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-block label {
+    color: #ccc;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.input-block input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #09090b;
+    border: 1px solid #222;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-block input:focus {
+    border-color: #ffb400;
+    box-shadow: 0 0 15px rgba(255, 180, 0, 0.15);
+}
+
+/* Customização dos botões seletores Ativo / Inativo */
+.status-toggle-container {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-label {
+    flex: 1;
+    cursor: pointer;
+}
+
+.radio-label input {
+    display: none; /* Esconde a bolinha padrão feia do navegador */
+}
+
+.custom-radio {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #09090b;
+    border: 1px solid #222;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+/* Quando o botão de Ativo/Inativo for selecionado */
+.radio-label input:checked + .custom-radio.ativo {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.radio-label input:checked + .custom-radio.inativo {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+/* Área inferior de botões (Ocupa as duas colunas do Grid) */
+.form-footer-buttons {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-submit-gold {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #ffb400 0%, #cc9000 100%);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 900; /* Botão principal super encorpado */
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 180, 0, 0.3);
+    filter: brightness(1.1);
+}
+
+.btn-cancel-link {
+    color: #555;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.btn-cancel-link:hover {
+    color: #ffb400;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (Responsividade Total para Celulares)
+   ========================================================================== */
+/* Layout Principal do Formulário: Define as duas colunas paralelas */
+.master-form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais no desktop */
+    gap: 30px;
+    width: 100%;
+    align-items: start; /* Impede que um bloco estique o outro */
+}
+
+/* Os dois grandes blocos de inputs (Sub-cards organizados) */
+.form-group-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Força CPF e Telefone a ficarem lado a lado sem quebrar */
+.grid-sub-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* O Segredo da Correção: Este bloco fica embaixo ocupando a largura total */
+.form-footer-action-row {
+    grid-column: span 2; /* Esticapelas duas colunas do grid principal */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* === RESPONSIVIDADE (Ajuste para Mobile) === */
+@media (max-width: 800px) {
+    .master-form-layout {
+        grid-template-columns: 1fr; /* Transforma em uma coluna única no celular */
+        gap: 20px;
+    }
+
+    .form-footer-action-row {
+        grid-column: span 1; /* Alinha o rodapé na coluna única */
+    }
+/* Container do Dropdown */
+
+}
